@@ -5,6 +5,12 @@ Maintained original-WotLK DataStore core and 15 persistent character-data provid
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 Current version: **0.1.0-RC1** (prerelease).
 
+<!-- installer-download:start -->
+**Download the installable ZIP:** [DataStore-WOTLK-0.1.0-RC1.zip](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.1.0-RC1/DataStore-WOTLK-0.1.0-RC1.zip)
+
+[Release notes and SHA256 checksums](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.1.0-RC1). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
+<!-- installer-download:end -->
+
 ## Install and update
 
 Download the installer ZIP from [Releases](https://github.com/mortoize/DataStore-WOTLK/releases). Extract its addon folders directly into `Interface/AddOns`. Keep existing WTF/SavedVariables. Close WoW completely before replacing files and restart afterward.
