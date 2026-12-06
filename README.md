@@ -1,0 +1,30 @@
+# DataStore-WOTLK
+
+Maintained original-WotLK DataStore core and 15 persistent character-data providers.
+
+**Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
+Current version: **0.1.0-RC1** (prerelease).
+
+## Install and update
+
+Download the installer ZIP from [Releases](https://github.com/mortoize/DataStore-WOTLK/releases). Extract its addon folders directly into `Interface/AddOns`. Keep existing WTF/SavedVariables. Close WoW completely before replacing files and restart afterward.
+The automatic GitHub source archive is a development checkout; it is not the installer.
+
+Required dependencies: DataStore core for provider modules.
+Install the matching WotLK versions of dependencies separately. Optional integrations are documented in the actual TOCs; they are not all mandatory.
+
+Installer folders: `DataStore`, `DataStore_Achievements`, `DataStore_Auctions`, `DataStore_Characters`, `DataStore_Containers`, `DataStore_Crafts`, `DataStore_Currencies`, `DataStore_Inventory`, `DataStore_Mails`, `DataStore_Pets`, `DataStore_Quests`, `DataStore_Reputations`, `DataStore_Skills`, `DataStore_Spells`, `DataStore_Stats`, `DataStore_Talents`.
+
+## Source and validation
+
+Runtime sources: `Source/`. Portable test/build helpers: `Development/`.
+See [TESTING.md](TESTING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [the Hungarian guide](docs/README.hu.md).
+CI validates original Lua 5.1, the explicit TOC/XML/asset manifest and selected behavioral regressions. Native rendering, combat/taint and FPS/raid acceptance are reported separately.
+
+## License and credits
+
+Original Mortoize code and publication tooling use MIT. Inherited code, data, fonts, media and bundled libraries retain their own notices and terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is not a blanket relicensing of third-party components.
+
+Report reproducible issues without posting account data or complete private saved variables. See [SUPPORT.md](SUPPORT.md).
+
+Original DataStore author: Thaoky. [Original project](https://github.com/Thaoky/DataStore). This repository maintains the original-client bundle; inherited DataStore is not relicensed as MIT. Altoholic is not included.

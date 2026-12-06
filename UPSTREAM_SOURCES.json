@@ -1,0 +1,77 @@
+{
+  "client": "original 3.3.5a",
+  "source": "Existing original-client DataStore bundle, verified against the pre-publication hash inventory. Module authors and original license notices retained.",
+  "baseline_manifest": "DATASTORE_BASELINE.json",
+  "modules": [
+    {
+      "name": "DataStore",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Achievements",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Auctions",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Characters",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Containers",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Crafts",
+      "upstream_version": "3.3.002"
+    },
+    {
+      "name": "DataStore_Currencies",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Inventory",
+      "upstream_version": "3.3.002"
+    },
+    {
+      "name": "DataStore_Mails",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Pets",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Quests",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Reputations",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Skills",
+      "upstream_version": "3.3.002"
+    },
+    {
+      "name": "DataStore_Spells",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Stats",
+      "upstream_version": "3.3.001"
+    },
+    {
+      "name": "DataStore_Talents",
+      "upstream_version": "3.3.001"
+    }
+  ],
+  "patches": [
+    "Inventory self-unit/coalescing and cache-ready handling",
+    "Stats self-unit/coalescing",
+    "Achievements atomic incremental worker"
+  ],
+  "license_scope": "Inherited source is not relicensed by the repository name or Mortoize changes."
+}
