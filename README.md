@@ -1,5 +1,8 @@
 # DataStore-WOTLK
 
+> Documentation for local development candidate `0.2.0-RC3`. The published installer remains `0.1.0-RC1`; newer language/help features described here are not yet in that download.
+
+
 Maintained original-WotLK DataStore core and 15 persistent character-data providers.
 
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
@@ -34,3 +37,15 @@ Original Mortoize code and publication tooling use MIT. Inherited code, data, fo
 Report reproducible issues without posting account data or complete private saved variables. See [SUPPORT.md](SUPPORT.md).
 
 Original DataStore author: Thaoky. [Original project](https://github.com/Thaoky/DataStore). This repository maintains the original-client bundle; inherited DataStore is not relicensed as MIT. Altoholic is not included.
+
+<!-- BEGIN LOCALIZATION DOCUMENTATION -->
+Full manuals: [documentation index](docs/README.md), [English](docs/enUS/README.md), [Magyar](docs/huHU/README.md).
+
+Language choices: English, Deutsch, Français, Español (España), Español (Latinoamérica), Русский, 한국어, 简体中文, 繁體中文 and Magyar. Fresh installations follow the original WotLK client locale; enGB uses enUS. Manual selection is saved. Open `/ec` -> this addon -> Help, or `/mguide DataStore-WOTLK`.
+
+Hungarian retains English WoW names and terms. Other locales use verified original-client dictionaries where available. New languages use machine translation with protected commands and format placeholders; native-speaker review remains welcome. Custom messages, player names and native game data retain their own language.
+
+If these addons help you, you can support their development on [Buy Me a Coffee](https://buymeacoffee.com/mortoize). Thank you! Donations are optional.
+<!-- END LOCALIZATION DOCUMENTATION -->
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
