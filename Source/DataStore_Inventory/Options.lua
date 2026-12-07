@@ -3,6 +3,8 @@
 local addonName = "DataStore_Inventory"
 local addon = _G[addonName]
 local L = LibStub("AceLocale-3.0"):GetLocale(addonName)
+local nativeLocale=L
+L=setmetatable({},{__index=function(_,key)local UI=_G["DataStore-WOTLK_DocumentationLocale"];return UI and UI:Source(key)or nativeLocale[key]end})
 
 function addon:SetupOptions()
 	DataStore:AddOptionCategory(DataStoreInventoryOptions, addonName, "DataStore")

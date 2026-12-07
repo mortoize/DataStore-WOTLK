@@ -1,8 +1,11 @@
-﻿if not DataStore then return end
+﻿local function __m(value) local L=_G["DataStore-WOTLK_DocumentationLocale"];return L and L:Source(value)or value end
+if not DataStore then return end
 
 local addonName = ...
 local addon = _G[addonName]
 local L = LibStub("AceLocale-3.0"):GetLocale(addonName)
+local nativeLocale=L
+L=setmetatable({},{__index=function(_,key)local UI=_G["DataStore-WOTLK_DocumentationLocale"];return UI and UI:Source(key)or nativeLocale[key]end})
 
 local addonList = {
 	"DataStore",
@@ -136,11 +139,11 @@ end
 function addon:SetupOptions()
 	addon:AddOptionCategory(DataStoreGeneralOptions, addonName)
 	LibStub("LibAboutPanel").new(addonName, addonName);
-	addon:AddOptionCategory(DataStoreHelp, HELP_LABEL, addonName)	-- more categories will be added as the various modules' OnEnable() get called.
+	-- Full documentation is available through /mguide DataStore in EC.	-- more categories will be added as the various modules' OnEnable() get called.
 
 	addon:SetupInfoPanel(help, DataStoreHelp_Text)
 	
-	DataStoreGeneralOptions_Title:SetText(TEAL..format("DataStore %s", DataStore.Version))
+	DataStoreGeneralOptions_Title:SetText(TEAL..format(__m("DataStore %s"), DataStore.Version))
 	
 	-- manually adjust the width of a few panes, as resolution/scale may have an impact on the layout
 	local width = InterfaceOptionsFramePanelContainer:GetWidth() - 45

@@ -1,0 +1,74 @@
+{
+  "addon": "DataStore-WOTLK",
+  "locales": [
+    "enUS",
+    "huHU",
+    "deDE",
+    "frFR",
+    "esES",
+    "esMX",
+    "ruRU",
+    "koKR",
+    "zhCN",
+    "zhTW"
+  ],
+  "chapters": [
+    {
+      "id": "installation"
+    },
+    {
+      "id": "overview"
+    },
+    {
+      "id": "datastore"
+    },
+    {
+      "id": "datastore-achievements"
+    },
+    {
+      "id": "datastore-auctions"
+    },
+    {
+      "id": "datastore-characters"
+    },
+    {
+      "id": "datastore-containers"
+    },
+    {
+      "id": "datastore-crafts"
+    },
+    {
+      "id": "datastore-currencies"
+    },
+    {
+      "id": "datastore-inventory"
+    },
+    {
+      "id": "datastore-mails"
+    },
+    {
+      "id": "datastore-pets"
+    },
+    {
+      "id": "datastore-quests"
+    },
+    {
+      "id": "datastore-reputations"
+    },
+    {
+      "id": "datastore-skills"
+    },
+    {
+      "id": "datastore-spells"
+    },
+    {
+      "id": "datastore-stats"
+    },
+    {
+      "id": "datastore-talents"
+    },
+    {
+      "id": "localization"
+    }
+  ]
+}

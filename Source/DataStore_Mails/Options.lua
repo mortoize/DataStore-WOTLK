@@ -1,8 +1,11 @@
-﻿if not DataStore then return end
+﻿local function __m(value) local L=_G["DataStore-WOTLK_DocumentationLocale"];return L and L:Source(value)or value end
+if not DataStore then return end
 
 local addonName = "DataStore_Mails"
 local addon = _G[addonName]
 local L = LibStub("AceLocale-3.0"):GetLocale(addonName)
+local nativeLocale=L
+L=setmetatable({},{__index=function(_,key)local UI=_G["DataStore-WOTLK_DocumentationLocale"];return UI and UI:Source(key)or nativeLocale[key]end})
 
 function addon:SetupOptions()
 	DataStore:AddOptionCategory(DataStoreMailOptions, addonName, "DataStore")
@@ -23,7 +26,7 @@ function addon:SetupOptions()
 	
 	-- restore saved options to gui
 	DataStoreMailOptions_SliderMailExpiry:SetValue(DataStore:GetOption(addonName, "MailWarningThreshold"))
-	DataStoreMailOptions_SliderMailExpiryText:SetText(format("%s (%s)", L["Mail Expiry Warning"], DataStoreMailOptions_SliderMailExpiry:GetValue()))
+	DataStoreMailOptions_SliderMailExpiryText:SetText(format(__m("%s (%s)"), L["Mail Expiry Warning"], DataStoreMailOptions_SliderMailExpiry:GetValue()))
 	DataStoreMailOptions_CheckMailExpiry:SetChecked(DataStore:GetOption(addonName, "CheckMailExpiry"))
 	DataStoreMailOptions_ScanMailBody:SetChecked(DataStore:GetOption(addonName, "ScanMailBody"))
 	DataStoreMailOptions_CheckMailExpiryAllAccounts:SetChecked(DataStore:GetOption(addonName, "CheckMailExpiryAllAccounts"))

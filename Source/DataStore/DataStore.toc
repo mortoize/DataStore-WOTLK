@@ -2,10 +2,10 @@
 ## Title: DataStore
 ## Notes: Main DataStore Module
 ## Author: Thaoky (EU-Marécages de Zangar)
-## Version: 0.1.0-RC1
+## Version: 0.2.0-RC4
 ## X-Upstream-Version: 3.3.001
 ## OptionalDeps: Ace3, LibAboutPanel 
-## SavedVariables: DataStoreDB
+## SavedVariables: DataStoreDB, MortoizeLocale_DataStore_WOTLK
 ## X-Embeds: Ace3
 ## X-Category: Interface Enhancements
 ## X-Localizations: enUS, frFR, zhCN, zhTW, deDE, koKR, esES, esMX, ruRU
@@ -18,8 +18,12 @@
 ## X-Curse-Project-ID: datastore
 ## X-Curse-Repository-ID: wow/datastore/mainline
 
+MortoizeLocale.lua
+MortoizeMessages.lua
+MortoizeGuide.lua
 embeds.xml
 locale.xml
 
 DataStore.lua
 Options.xml
+MortoizeLocaleBridge.lua

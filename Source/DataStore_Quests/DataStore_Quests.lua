@@ -1,4 +1,5 @@
-﻿--[[	*** DataStore_Quests ***
+﻿local function __m(value) local L=_G["DataStore-WOTLK_DocumentationLocale"];return L and L:Source(value)or value end
+--[[	*** DataStore_Quests ***
 Written by : Thaoky, EU-Marécages de Zangar
 July 8th, 2009
 --]]
@@ -221,7 +222,7 @@ local function OnQuestQueryComplete()
 	thisChar.HistoryLastUpdate = time()
 	
 	if queryVerbose then
-		addon:Print("Quest history successfully retrieved!")
+		addon:Print(__m("Quest history successfully retrieved!"))
 		queryVerbose = nil
 	end
 end
