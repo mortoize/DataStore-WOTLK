@@ -1,6 +1,6 @@
 # DataStore-WOTLK — Magyar
 
-> A `0.2.0-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.2.0-RC5` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Provider-csomag és fogyasztók](overview.md)

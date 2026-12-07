@@ -1,6 +1,6 @@
 # DataStore-WOTLK — Français
 
-> Documentation de la version `0.2.0-RC4` (préversion RC).
+> Documentation de la version `0.2.0-RC5` (préversion RC).
 
 - [Installation et mises à jour](installation.md)
 - [Groupe de fournisseurs et consommateurs](overview.md)

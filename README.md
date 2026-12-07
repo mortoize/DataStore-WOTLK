@@ -1,51 +1,102 @@
-# DataStore-WOTLK
+<div align="center">
 
-> Documentation for version `0.2.0-RC4` (RC prerelease).
+# DataStore
 
+[![CI](https://github.com/mortoize/DataStore-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/DataStore-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/DataStore-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/DataStore-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
 
-Maintained original-WotLK DataStore core and 15 persistent character-data providers.
+[![GitHub issues](https://img.shields.io/github/issues/mortoize/DataStore-WOTLK?style=flat)](https://github.com/mortoize/DataStore-WOTLK/issues) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-ffdd00?style=flat&logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
 
-**Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
-Current version: **0.2.0-RC4** (prerelease).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/branding/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/branding/logo-light.png">
+  <img src="docs/branding/logo-light.png" alt="DataStore logo" width="720">
+</picture>
 
-<!-- installer-download:start -->
-**Download the installable ZIP:** [DataStore-WOTLK-0.2.0-RC4.zip](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.0-RC4/DataStore-WOTLK-0.2.0-RC4.zip)
+**Provide observed own-character data to compatible WotLK addons through a modular provider bundle.**
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.0-RC4). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
-<!-- installer-download:end -->
+[Download RC](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.0-RC5/DataStore-WOTLK-0.2.0-RC5.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/DataStore-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+
+[Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
+
+</div>
+
+## Features
+
+- Bundle DataStore and fifteen original-WotLK provider modules.
+- Expose observed equipment, inventory, talents, Quests and character information.
+- Keep bank, mailbox, auction and profession observations tied to real visits.
+- Provide cached cross-character data to compatible consumer addons.
+- Preserve upstream method names, character keys and component credits.
+
+## Quick start
+
+1. Install DataStore and all provider folders required by your consumer addon.
+2. Log in on each character; visit the bank, mailbox or profession window where needed.
+3. Open the consumer addon and check provider availability and timestamps.
 
 ## Install and update
 
-Download the installer ZIP from [Releases](https://github.com/mortoize/DataStore-WOTLK/releases). Extract its addon folders directly into `Interface/AddOns`. Keep existing WTF/SavedVariables. Close WoW completely before replacing files and restart afterward.
-The automatic GitHub source archive is a development checkout; it is not the installer.
+**Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
-Required dependencies: DataStore core for provider modules.
-Install the matching WotLK versions of dependencies separately. Optional integrations are documented in the actual TOCs; they are not all mandatory.
+<!-- installer-download:start -->
+**Download the installable ZIP:** [DataStore-WOTLK-0.2.0-RC5.zip](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.0-RC5/DataStore-WOTLK-0.2.0-RC5.zip)
 
-Installer folders: `DataStore`, `DataStore_Achievements`, `DataStore_Auctions`, `DataStore_Characters`, `DataStore_Containers`, `DataStore_Crafts`, `DataStore_Currencies`, `DataStore_Inventory`, `DataStore_Mails`, `DataStore_Pets`, `DataStore_Quests`, `DataStore_Reputations`, `DataStore_Skills`, `DataStore_Spells`, `DataStore_Stats`, `DataStore_Talents`.
+Current version: **0.2.0-RC5** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.0-RC5). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
+<!-- installer-download:end -->
 
-## Source and validation
+Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
 
-Runtime sources: `Source/`. Portable test/build helpers: `Development/`.
-See [TESTING.md](TESTING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [the Hungarian guide](docs/README.hu.md).
-CI validates original Lua 5.1, the explicit TOC/XML/asset manifest and selected behavioral regressions. Native rendering, combat/taint and FPS/raid acceptance are reported separately.
+No separate mandatory addon dependency. ElvUI is optional for the integrated help reader.
 
-## License and credits
+<details>
+<summary>Included addon folders</summary>
 
-Original Mortoize code and publication tooling use MIT. Inherited code, data, fonts, media and bundled libraries retain their own notices and terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is not a blanket relicensing of third-party components.
+- `DataStore`
+- `DataStore_Achievements`
+- `DataStore_Auctions`
+- `DataStore_Characters`
+- `DataStore_Containers`
+- `DataStore_Crafts`
+- `DataStore_Currencies`
+- `DataStore_Inventory`
+- `DataStore_Mails`
+- `DataStore_Pets`
+- `DataStore_Quests`
+- `DataStore_Reputations`
+- `DataStore_Skills`
+- `DataStore_Spells`
+- `DataStore_Stats`
+- `DataStore_Talents`
 
-Report reproducible issues without posting account data or complete private saved variables. See [SUPPORT.md](SUPPORT.md).
+</details>
 
-Original DataStore author: Thaoky. [Original project](https://github.com/Thaoky/DataStore). This repository maintains the original-client bundle; inherited DataStore is not relicensed as MIT. Altoholic is not included.
+## Documentation and languages
 
-<!-- BEGIN LOCALIZATION DOCUMENTATION -->
-Full manuals: [documentation index](docs/README.md), [English](docs/enUS/README.md), [Magyar](docs/huHU/README.md).
+[English](docs/enUS/README.md) · [Magyar](docs/huHU/README.md) · [Deutsch](docs/deDE/README.md) · [Français](docs/frFR/README.md) · [Español (España)](docs/esES/README.md) · [Español (Latinoamérica)](docs/esMX/README.md) · [Русский](docs/ruRU/README.md) · [한국어](docs/koKR/README.md) · [简体中文](docs/zhCN/README.md) · [繁體中文](docs/zhTW/README.md)
 
-Language choices: English, Deutsch, Français, Español (España), Español (Latinoamérica), Русский, 한국어, 简体中文, 繁體中文 and Magyar. Fresh installations follow the original WotLK client locale; enGB uses enUS. Manual selection is saved. Open `/ec` -> this addon -> Help, or `/mguide DataStore-WOTLK`.
+Read the [complete manual index](docs/README.md) for settings, examples and troubleshooting. Fresh installations follow the original client language; enGB uses enUS. A manual selection is saved. Hungarian keeps English WoW names and terminology. Additional language catalogs include machine translation; native-speaker review is welcome. CJK/Hangul content requires suitable in-game font coverage.
 
-Hungarian retains English WoW names and terms. Other locales use verified original-client dictionaries where available. New languages use machine translation with protected commands and format placeholders; native-speaker review remains welcome. Custom messages, player names and native game data retain their own language.
+Open `/ec` → this addon → **Help** for the menu-based guide, language selector and search. Without ElvUI, the Markdown manual remains available; ElvUI is not required for the addon's main function.
 
-If these addons help you, you can support their development on [Buy Me a Coffee](https://buymeacoffee.com/mortoize). Thank you! Donations are optional.
-<!-- END LOCALIZATION DOCUMENTATION -->
+## Integrations
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
+A maintained original-WotLK fork of DataStore, not a standalone character dashboard. Compatible consumers include the documented Mortoize personal-character views. ElvUI is optional for the shared help reader.
+
+## Help and support
+
+[Report a reproducible issue](https://github.com/mortoize/DataStore-WOTLK/issues) with the addon version, steps and a focused Lua error. See [SUPPORT.md](SUPPORT.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for reporting and translation contributions.
+
+If the addons help you, [Buy Me a Coffee](https://buymeacoffee.com/mortoize) supports their development. Donations are optional.
+
+<details>
+<summary>For developers: source layout and validation</summary>
+
+Runtime sources are in `Source/`; portable test/build helpers are in `Development/`. See [TESTING.md](TESTING.md), [CHANGELOG.md](CHANGELOG.md) and [the visual identity assets](docs/branding/README.md).
+
+CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected behavioral regressions. Its badge shows workflow status; native rendering, combat/taint and server/raid acceptance are separate checks.
+
+</details>
+
+## Credits and licenses
+
+DataStore is an upstream-origin provider project maintained here as a WotLK fork. Its original authors and component notices are retained. Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
