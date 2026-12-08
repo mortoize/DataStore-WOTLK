@@ -549,3 +549,29 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Source/
+!/Source/DataStore-WOTLK_Documentation/
+!/Source/DataStore-WOTLK_Documentation/DataStore-WOTLK_Documentation.toc
+!/Source/DataStore-WOTLK_Documentation/GuideData.lua
+!Development/test_guild_diagnostics.py
+
+# Explicit portable guild-query regression tests.
+!/Development/test_guild_diagnostics.py
+!/Development/test_roster_refresh.py
+
+# Explicit portable guild-query regression tests.
+!/Development/test_guild_diagnostics.py
+!/Development/test_roster_refresh.py
+
+# Explicit portable guild-query regression tests.
+!/Development/test_guild_diagnostics.py
+!/Development/test_roster_refresh.py
+
+# Explicit portable guild-query regression tests.
+!/Development/test_guild_diagnostics.py
+!/Development/test_roster_refresh.py

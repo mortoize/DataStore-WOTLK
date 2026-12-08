@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["DataStore-WOTLK_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="Automatically clear expired auctions and bids",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="The quest history will remain in its current state, either empty or outdated.",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="A character's quest history will be refreshed every time you login with that character.",
@@ -63,8 +68,8 @@ L.catalogs["enUS"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="Turned-in quests are saved into the history, to make sure it remains constantly valid.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="Track Quest Turn-ins",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="Warn when mail expires in less days than this value",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="Automatikusan érvényes, lejárt aukciók és ajánlatok",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="A keresési történelem a jelenlegi állapotában marad, vagy üres, vagy elavult.",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="Egy karakter küldetésének története felfrissül minden alkalommal, amikor bejelentkezel ezzel a karakterrel.",
@@ -127,8 +132,8 @@ L.catalogs["huHU"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="A küldetésekben tárolt adatok a történelembe kerülnek, hogy folyamatosan érvényesek maradjanak.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="Pálya Quest Turn- ins",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="Figyelmeztetés, ha a levél ennél kevesebb napon belül lejár",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="Automatisches Löschen abgelaufener Auktionen und Gebote",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="Die Quest-Historie wird in ihrem aktuellen Zustand bleiben, entweder leer oder veraltet.",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="Die Quest-Historie eines Charakters wird jedes Mal aktualisiert, wenn Sie sich bei diesem Charakter anmelden.",
@@ -191,8 +196,8 @@ L.catalogs["deDE"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="Eingedrehte Quests werden in der Geschichte gespeichert, um sicherzustellen, dass sie ständig gültig bleibt.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="Track Quest Turnins",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="Warnen, wenn Post abläuft in weniger Tagen als",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="Effacer automatiquement les enchères et les offres",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="L'historique de quêtes restera dans son état actuel, soit vide ou obsolète.",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="L'historique de quêtes d'un personnage sera rafraîchi à chaque connexion de ce personnage.",
@@ -255,8 +260,8 @@ L.catalogs["frFR"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="Les validations de quêtes sont sauvées dans l'historique, afin d'assurer qu'il soit toujours valide.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="Suivre les validations de quêtes",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="Avertir quand du courrier arrive à expiration dans moins de jours que cette valeur",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="Borrar automáticamente subastas y pujas terminadas",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="La historia de la búsqueda permanecerá en su estado actual, ya sea vacío o anticuado.",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="La historia de la búsqueda de un personaje se refrescará cada vez que inicies sesión con ese personaje.",
@@ -319,8 +324,8 @@ L.catalogs["esES"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="Las búsquedas convertidas se guardan en la historia, para asegurarse de que permanezca constantemente válida.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="Track Quest Turn-ins",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="Avisar cuando el correo sea borrado en menos días que los indicados",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="Borrar automáticamente subastas y pujas terminadas",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="La historia de la búsqueda permanecerá en su estado actual, ya sea vacío o anticuado.",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="La historia de la búsqueda de un personaje se refrescará cada vez que inicies sesión con ese personaje.",
@@ -383,8 +388,8 @@ L.catalogs["esMX"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="Las búsquedas convertidas se guardan en la historia, para asegurarse de que permanezca constantemente válida.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="Track Quest Turn-ins",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="Advertir cuando el correo expira en menos días que los indicados",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="Автоматически чистые просроченные аукционы и торги",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="История квестов останется в своем нынешнем состоянии, либо пустой, либо устаревшей.",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="История квестов персонажа будет обновляться каждый раз, когда вы входите в систему с этим персонажем.",
@@ -447,8 +452,8 @@ L.catalogs["ruRU"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="Завершенные квесты сохраняются в истории, чтобы убедиться, что они остаются постоянно действительными.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="Обсуждение Quest Turnins",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="Извещать о истечении срока хранения почты. Указанное значение измеряется в днях.",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="자동적으로 명확한 만료된 경매 및 입찰",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="퀘스트 역사는 현재 상태에 남아있을 것입니다, 빈 또는 outdated.",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="문자의 퀘스트 역사는 그 캐릭터로 로그인하는 때마다 새로워집니다.",
@@ -511,8 +516,8 @@ L.catalogs["koKR"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="Turned-in quests는 역사에 저장되어 지속적으로 검증된 것을 확인합니다.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="Quest Turn-ins를 추적",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="우편물의 소멸 날짜가 이 값보다 더 적으면 경고",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="自动清理过期拍卖和出价",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="探索历史将保持目前状态,要么是空的,要么是过时的。",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="每次登入角色时,都会刷新角色的追求历史.",
@@ -575,8 +580,8 @@ L.catalogs["zhCN"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="转而入行的追求被保存到历史中,以确保它始终有效.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="轨迹查询转接",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="在邮件过期前多少天进行警告",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC"]="自動清理過期拍賣和出價",
  ["AUTO_UPDATE_DISABLED_E22D9736"]="探索歷史將保持目前狀態,要麼是空的,要麼是過時的。",
  ["AUTO_UPDATE_ENABLED_7BCE726E"]="每次登入角色時,都會重新整理角色的追求歷史.",
@@ -639,7 +644,7 @@ L.catalogs["zhTW"]={
  ["TRACK_TURNINS_ENABLED_A8932FA7"]="轉而入行的追求被儲存到歷史中,以確保它始終有效.",
  ["TRACK_TURNINS_TITLE_050B2B2D"]="軌跡查詢轉接",
  ["WARN_WHEN_MAIL_EXPIRES_IN_LESS_DAYS_THAN_THIS_VALUE_1E91B966"]="在郵件過期前多少天進行警告",
-}
+} end
 L.englishIndex={
  ["%s (%s)"]="S_S_7FF78404",
  ["A character's quest history will be refreshed every time you login with that character."]="AUTO_UPDATE_ENABLED_7BCE726E",

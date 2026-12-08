@@ -1,8 +1,8 @@
 {
   "addon": "DataStore-WOTLK",
   "repository": "mortoize/DataStore-WOTLK",
-  "version": "0.2.0-RC5",
-  "previous_version": "0.2.0-RC4",
+  "version": "0.2.0-RC11",
+  "previous_version": "0.2.0-RC10",
   "roots": [
     "DataStore",
     "DataStore_Achievements",
@@ -19,13 +19,16 @@
     "DataStore_Skills",
     "DataStore_Spells",
     "DataStore_Stats",
-    "DataStore_Talents"
+    "DataStore_Talents",
+    "DataStore-WOTLK_Documentation"
   ],
   "main_toc": "DataStore/DataStore.toc",
   "version_field": "Version",
   "license_payload": "DataStore/LICENSE",
   "asset_name": "DataStore-WOTLK-{version}.zip",
   "files": {
+    "DataStore-WOTLK_Documentation/DataStore-WOTLK_Documentation.toc": "Source/DataStore-WOTLK_Documentation/DataStore-WOTLK_Documentation.toc",
+    "DataStore-WOTLK_Documentation/GuideData.lua": "Source/DataStore-WOTLK_Documentation/GuideData.lua",
     "DataStore/CHANGELOG.md": "CHANGELOG.md",
     "DataStore/CONTRIBUTING.md": "CONTRIBUTING.md",
     "DataStore/Changelog-DataStore-r26.txt": "Source/DataStore/Changelog-DataStore-r26.txt",
@@ -512,10 +515,25 @@
       "Development",
       "-p",
       "test_display_labels.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lazy_documentation.py"
+    ],
+    [
+      "Development/test_guild_diagnostics.py"
+    ],
+    [
+      "Development/test_roster_refresh.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "README and visual identity RC for original WoW 3.3.5a.\n\n- Product-specific gold/blue logo and wordmark, with light/dark artwork and local PNG/SVG assets.\n- Centered README header with live CI, prerelease version, client, language, issue and support badges.\n- Short features and quick start, direct installer links, ten-language manual navigation and collapsible folder/developer details.\n- Existing original screenshots, accepted emblems and upstream credits are retained. The complete logo assets accompany the installable documentation.\n\nThis is an RC prerelease. This revision changes documentation, artwork and release-version metadata; gameplay behavior, saved-data schemas and integration ownership are unchanged. Existing localization and searchable EC help are retained. No additional native-client acceptance or live installation is claimed.\n",
+  "release_notes": "Local bounded guild snapshot refresh, immediate Containers cache invalidation and fresh-reader/comm barriers; guild event bursts coalesced. Observed offline transitions and system offline messages retained; intermediate event processing is batched. Unpublished; native acceptance pending.",
   "previous_local_candidate": "0.2.0-RC2"
 }

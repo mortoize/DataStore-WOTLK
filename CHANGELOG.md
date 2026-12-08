@@ -1,3 +1,33 @@
+# 0.2.0-RC11 — 2026-12-08, local only
+
+Guild notifications mark one fixed-deadline refresh dirty. Member readers and shared comm dispatch refresh before use. Containers immediately hides unvalidated suppliers while retaining valid online peer data privately; complete refresh republishes only current online members. Partial/error states stay pending with bounded retry. Member status distinguishes absent, offline and pending; detailed reads validate the returned name. Full scan callbacks and source events are recorded separately. Intermediate offline transitions without an intervening observation are batched; scoped bank-cache effects and system offline messages are preserved.
+
+# 0.2.0-RC10 — 2026-12-08, local only
+
+Guild notifications mark one fixed-deadline refresh dirty. Member readers and shared comm dispatch refresh before use. Containers immediately hides unvalidated suppliers while retaining valid online peer data privately; complete refresh republishes only current online members. Partial/error states stay pending with bounded retry. Member status distinguishes absent, offline and pending; detailed reads validate the returned name. Full scan callbacks and source events are recorded separately. Intermediate offline transitions without an intervening observation are batched; scoped bank-cache effects and system offline messages are preserved.
+
+# 0.2.0-RC9 — 2026-12-08, local only
+
+Guild notifications mark a bounded refresh dirty. Member readers and shared comm dispatch refresh before use. Containers invalidates guild bank cache on the first dirty transition, including interleaved comm refreshes. Full scan callbacks and source event counts are recorded separately.
+
+# 0.2.0-RC8 — 2026-12-08, local only
+
+Guild notifications mark a bounded refresh dirty. Member readers and shared comm dispatch refresh before use. Containers invalidates guild bank cache on the first dirty transition, including interleaved comm refreshes. Full scan callbacks and source event counts are recorded separately.
+
+## 0.2.0-RC7 — 2026-12-08 (local, unpublished)
+
+- Add an opt-in DataStore.guild-roster phase and bounded guildRosterReads trace field when MortoizeStabilityMonitor is recording.
+- Record calls, native row reads and nil/false names in heartbeat buckets0..7, tagged2026.12.08.1. Guild names, member names and payloads are not retained.
+- Preserve the existing synchronous roster scan, native API call count, offline transitions and error propagation. Capture replacement/stop prevents stale writes.
+- Keep provider APIs, SavedVariables schemas, locale/help behavior and original WoW3.3.5a/build12340/Interface30300/Lua5.1 target.
+- Offline and actual-installer checks are separate from the pending native startup/FPS/disconnect measurement. No GitHub publication.
+
+## 0.2.0-RC6 - 2026-12-07 (local, unpublished)
+
+
+
+Cold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.
+
 ## 0.2.0-RC3 — local locale display fix
 
 ## 0.2.0-RC5 — 2026-12-07

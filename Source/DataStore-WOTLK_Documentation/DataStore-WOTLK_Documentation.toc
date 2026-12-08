@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: DataStore-WOTLK - Documentation
+## Version: 0.2.0-RC11
+## Dependencies: DataStore
+## LoadOnDemand: 1
+GuideData.lua

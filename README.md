@@ -1,3 +1,23 @@
+## Local 0.2.0-RC11 — guild performance (unpublished)
+
+Guild notifications mark one fixed-deadline refresh dirty. Member readers and shared comm dispatch refresh before use. Containers immediately hides unvalidated suppliers while retaining valid online peer data privately; complete refresh republishes only current online members. Partial/error states stay pending with bounded retry. Member status distinguishes absent, offline and pending; detailed reads validate the returned name. Full scan callbacks and source events are recorded separately. Intermediate offline transitions without an intervening observation are batched; scoped bank-cache effects and system offline messages are preserved. Native startup/FPS/disconnect acceptance remains separate.
+
+## Local 0.2.0-RC10 — guild performance (unpublished)
+
+Guild notifications mark one fixed-deadline refresh dirty. Member readers and shared comm dispatch refresh before use. Containers immediately hides unvalidated suppliers while retaining valid online peer data privately; complete refresh republishes only current online members. Partial/error states stay pending with bounded retry. Member status distinguishes absent, offline and pending; detailed reads validate the returned name. Full scan callbacks and source events are recorded separately. Intermediate offline transitions without an intervening observation are batched; scoped bank-cache effects and system offline messages are preserved. Native startup/FPS/disconnect acceptance remains separate.
+
+## Local 0.2.0-RC9 — guild performance (unpublished)
+
+Guild notifications mark a bounded refresh dirty. Member readers and shared comm dispatch refresh before use. Containers invalidates guild bank cache on the first dirty transition, including interleaved comm refreshes. Full scan callbacks and source event counts are recorded separately. Native startup/FPS/disconnect acceptance remains separate.
+
+## Local 0.2.0-RC8 — guild performance (unpublished)
+
+Guild notifications mark a bounded refresh dirty. Member readers and shared comm dispatch refresh before use. Containers invalidates guild bank cache on the first dirty transition, including interleaved comm refreshes. Full scan callbacks and source event counts are recorded separately. Native startup/FPS/disconnect acceptance remains separate.
+
+## Local 0.2.0-RC7 guild diagnostics — 2026-12-08 (unpublished)
+
+When MortoizeStabilityMonitor is recording, the first eight heartbeat buckets include completed guild callback counts, native roster-row read counts and missing-name counts. Recording retains numbers only. The existing roster scan and offline transitions remain active. This candidate measures the remaining startup stall; native performance acceptance is pending. Keep all installer folders together and retain existing WTF/SavedVariables. Published download links below refer to the public RC5 release.
+
 <div align="center">
 
 # DataStore
@@ -100,3 +120,19 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 DataStore is an upstream-origin provider project maintained here as a WotLK fork. Its original authors and component notices are retained. Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### Local performance RC 0.2.0-RC6
+
+This local candidate is not published to GitHub. Install every folder from the installer ZIP, including the optional `DataStore-WOTLK_Documentation` folder. Help content loads on first reading; chapter names remain available in the ElvUI tree. All ten languages and saved choices are preserved. Keep existing WTF/SavedVariables. A full client restart discovers the added data folders. Offline checks do not replace native client acceptance.
+
+
+### Guild read freshness in the local performance candidate
+
+`DataStore:IsGuildRosterReady()` refreshes pending work and reports whether a complete, current snapshot is available. `DataStore:GetGuildMemberStatus(name)` returns `member, online, fresh`; a pending snapshot returns `nil, nil, false`. Membership and online status are different values. `DataStore:GetGuildMemberInfo(name)` reads one native detail row from the shared index and verifies the returned name; it returns nil while data is pending or the index changed.
+
+The supplier map from `GetGuildBankTabSuppliers()` is a stable read-only validated view. Roster notifications hide unvalidated suppliers immediately; the private observations of still-online peers survive unrelated guild changes. A complete refresh republishes valid suppliers without a new network request. Confirmed offline, disable and guild-scope changes remove affected state. Bank/member readers and the central comm path refresh before using indexes. Native failures and incomplete rosters retry with a bounded delay; they do not grant fresh status.
+
+Repeated intermediate roster notifications are batched. The old per-notification count of unobserved intermediate offline transitions is not promised; observed transitions and system offline messages retain their notifications, and the scoped bank-cache effects are tested across interleaved comm writes. DataStore drafts RC8 and RC9 were superseded during offline review and never installed.
+
+
+Local cold metadata guard: an incomplete pass stops at the first missing name and retries after the existing bounded delay. Partial indexes do not become ready. Probe revision2026.12.08.3 records actual attempted row reads, including an early-stopped pass; the reported guild size is not substituted for attempted work. This follows the observed RC10 first pass with559missing names and does not restore the rejected RaidHelper RC9.

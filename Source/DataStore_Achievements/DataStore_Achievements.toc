@@ -2,7 +2,7 @@
 ## Title: DataStore_Achievements
 ## Notes: Stores information about character achievements
 ## Author: Thaoky (EU-Marécages de Zangar)
-## Version: 0.2.0-RC5
+## Version: 0.2.0-RC11
 ## X-Upstream-Version: 3.3.001
 ## Dependencies: DataStore
 ## OptionalDeps: Ace3

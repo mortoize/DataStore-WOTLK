@@ -1,4 +1,4 @@
-﻿--[[	*** DataStore ***
+--[[	*** DataStore ***
 Written by : Thaoky, EU-Marécages de Zangar
 July 15th, 2009
 
@@ -156,8 +156,15 @@ end
 
 -- *** Event Handlers ***
 local currentGuildName
+local EnsureGuildRoster,ResetGuildRoster,OnGuildRosterUpdate,OnChatMsgSystem,GuildCommHandler
+local guildEnabled, guildDirty, guildReading = false, false, false
+local guildSerial, guildEpoch = 0, 0
+local guildDue, guildFrame, guildScope
+local guildCacheInvalidated = false
+local guildRetryUntil
 
 local function OnPlayerGuildUpdate()
+    ResetGuildRoster()
 	-- at login this event is called between OnEnable and PLAYER_ALIVE, where GetGuildInfo returns a wrong value
 	-- however, the value returned here is correct
 	if IsInGuild() and not currentGuildName then		-- the event may be triggered multiple times, and GetGuildInfo may return incoherent values in subsequent calls, so only save if we have no value.
@@ -177,24 +184,164 @@ local function OnPlayerAlive()
 	OnPlayerGuildUpdate()
 end
 
-local function OnGuildRosterUpdate()
+local function ReadGuildRoster(readingEpoch)
+    if not guildEnabled or readingEpoch~=guildEpoch then return end
+    local monitor=_G.MortoizeStabilityMonitor
+    local trace=monitor and monitor.running and monitor.trace
+    local frame=monitor and monitor.samples and monitor.samples.frames
+    local observing=trace and type(frame)=="number" and frame>=0 and frame<8
+    local token=observing and type(monitor.Begin)=="function" and type(monitor.Finish)=="function"
+        and monitor:Begin("DataStore.guild-roster")
+    local missing=0
 	wipe(guildMembersIndexes)
-	for i=1, GetNumGuildMembers(true) do		-- browse all players (online & offline)
+	local total=GetNumGuildMembers(true)
+    local attempted=0
+    if not guildEnabled or readingEpoch~=guildEpoch then return end
+	for i=1, total do		-- browse all players (online & offline)
+        attempted=attempted+1
 		local name, _, _, _, _, _, _, _, onlineStatus = GetGuildRosterInfo(i)
+        if not guildEnabled or readingEpoch~=guildEpoch then return end
 		if name then
 			guildMembersIndexes[name] = i
 			
 			if onlineMembers[name] and not onlineStatus then	-- if a player was online but has now gone offline, trigger a message
 				addon:SendMessage("DATASTORE_GUILD_MEMBER_OFFLINE", name)
 			end
+            if not guildEnabled or readingEpoch~=guildEpoch then return end
 			onlineMembers[name] = onlineStatus
+		else missing=missing+1;break
 		end
 	end
+    -- Eight numeric buckets only. No guild member names or native hook replacement.
+    if observing and monitor.running and monitor.trace==trace then
+        local probe=trace.guildRosterReads
+        if not probe then probe={schema=1,revision="2026.12.08.3",frames={},calls=0,reads=0,missing=0,events=0,failures=0};trace.guildRosterReads=probe end
+        local row=probe.frames[frame+1]
+        if not row then row={frame=frame,calls=0,reads=0,missing=0,events=0,failures=0};probe.frames[frame+1]=row end
+        row.calls=row.calls+1;row.reads=row.reads+attempted;row.missing=row.missing+missing
+        probe.calls=probe.calls+1;probe.reads=probe.reads+attempted;probe.missing=probe.missing+missing
+        if token then monitor:Finish(token)end
+    end
+    return missing==0 and (total>0 or not IsInGuild())
+end
+
+-- A guild burst creates one fixed-deadline job. Readers refresh before using indexes.
+
+
+local function RecordGuildMetric(kind)
+    local monitor=_G.MortoizeStabilityMonitor
+    local trace=monitor and monitor.running and monitor.trace
+    local frame=monitor and monitor.samples and monitor.samples.frames
+    if not trace or type(frame)~="number" or frame<0 or frame>=8 then return end
+    local probe=trace.guildRosterReads
+    if not probe then
+        probe={schema=1,revision="2026.12.08.3",frames={},calls=0,reads=0,missing=0,events=0,failures=0}
+        trace.guildRosterReads=probe
+    end
+    local row=probe.frames[frame+1]
+    if not row then row={frame=frame,calls=0,reads=0,missing=0,events=0,failures=0};probe.frames[frame+1]=row end
+    row[kind]=row[kind]+1;probe[kind]=probe[kind]+1
+end
+
+local function InvalidateGuildCache(reset)
+    if not guildCacheInvalidated then
+        guildCacheInvalidated=true
+        -- Consumers invalidate before a deferred snapshot can miss an intermediate edge.
+        addon:SendMessage("DATASTORE_GUILD_ROSTER_INVALIDATED",reset)
+    end
+end
+
+local function MarkGuildRosterDirty()
+    if not guildEnabled then return end
+    guildSerial=guildSerial+1;guildDirty=true
+    if not guildDue then guildDue=GetTime()+0.1 end
+    if guildFrame then guildFrame:Show() end
+    InvalidateGuildCache()
+end
+
+EnsureGuildRoster=function()
+    if not guildEnabled then return false end
+    if guildReading or not guildDirty then return true end
+    if guildRetryUntil and GetTime()<guildRetryUntil then return false end
+    local serial,epoch=guildSerial,guildEpoch
+    local failureMonitor=_G.MortoizeStabilityMonitor
+    local failureTrace=failureMonitor and failureMonitor.running and failureMonitor.trace
+    guildReading=true
+    local ok,err=pcall(function()
+        InvalidateGuildCache()
+        return ReadGuildRoster(epoch)
+    end)
+    guildReading=false
+    if guildEnabled and epoch==guildEpoch then
+        if ok and err==true and serial==guildSerial then
+            guildDirty=false;guildDue=nil;guildCacheInvalidated=false;guildRetryUntil=nil
+            if guildFrame then guildFrame:Hide() end
+            addon:SendMessage("DATASTORE_GUILD_ROSTER_READY")
+        else
+            guildDirty=true;guildDue=GetTime()+(ok and 0.1 or 0.25)
+            guildRetryUntil=(not ok or err~=true) and guildDue or nil
+            if guildFrame then guildFrame:Show() end
+        end
+    end
+    if not ok then
+        if failureTrace and failureMonitor.running and failureMonitor.trace==failureTrace then RecordGuildMetric("failures") end
+        error(err,0)
+    end
+    return guildEnabled and epoch==guildEpoch and not guildDirty
+end
+
+OnGuildRosterUpdate=function()
+    RecordGuildMetric("events")
+    MarkGuildRosterDirty()
+end
+
+ResetGuildRoster=function(force)
+    if not guildEnabled then return end
+    local inGuild=IsInGuild()
+    local scope=inGuild and GetGuildInfo("player") or false
+    -- A transient nil while still guilded is not evidence of a guild change.
+    if inGuild and not scope then scope=guildScope end
+    if force or scope~=guildScope then
+        guildEpoch=guildEpoch+1;guildSerial=guildSerial+1
+        guildScope=scope;guildDue=nil;guildDirty=false;guildRetryUntil=nil
+        wipe(guildMembersIndexes);wipe(onlineMembers);wipe(onlineMembersAlts)
+        currentGuildName=nil
+        guildCacheInvalidated=false;InvalidateGuildCache(true)
+    end
+    if inGuild then
+        addon:RegisterEvent("GUILD_ROSTER_UPDATE",OnGuildRosterUpdate)
+        addon:RegisterEvent("CHAT_MSG_SYSTEM",OnChatMsgSystem)
+        addon:RegisterComm(commPrefix,GuildCommHandler)
+        MarkGuildRosterDirty()
+    else
+        addon:UnregisterEvent("GUILD_ROSTER_UPDATE")
+        addon:UnregisterEvent("CHAT_MSG_SYSTEM")
+        guildDirty=false;guildDue=nil
+        if guildFrame then guildFrame:Hide() end
+    end
+end
+
+local function EnableGuildRoster()
+    guildEnabled=true
+    if not guildFrame then
+        guildFrame=CreateFrame("Frame")
+        guildFrame:SetScript("OnUpdate",function()
+            if guildEnabled and guildDirty and guildDue and GetTime()>=guildDue then EnsureGuildRoster() end
+        end)
+    end
+    ResetGuildRoster(true)
+end
+
+local function DisableGuildRoster()
+    guildEnabled=false;guildDirty=false;guildDue=nil;guildEpoch=guildEpoch+1;guildRetryUntil=nil
+    if guildFrame then guildFrame:Hide() end
+    wipe(guildMembersIndexes);wipe(onlineMembers);wipe(onlineMembersAlts)
+    guildCacheInvalidated=false;InvalidateGuildCache(true)
 end
 
 local msgOffline = gsub(ERR_FRIEND_OFFLINE_S, "%%s", "(.+)")		-- this turns "%s has gone offline." into "(.+) has gone offline."
 
-local function OnChatMsgSystem(event, arg)
+OnChatMsgSystem=function(event, arg)
 	if arg then
 		local member = arg:match(msgOffline)
 		if member then
@@ -223,7 +370,11 @@ local GuildCommCallbacks = {
 	},
 }
 
-local function GuildCommHandler(prefix, message, distribution, sender)
+GuildCommHandler=function(prefix, message, distribution, sender)
+    if not guildEnabled then return end
+    local epoch=guildEpoch
+    EnsureGuildRoster()
+    if not guildEnabled or epoch~=guildEpoch then return end
 	-- This handler will be used by other modules as well
 	local success, msgType, arg1, arg2, arg3 = addon:Deserialize(message)
 	
@@ -231,6 +382,8 @@ local function GuildCommHandler(prefix, message, distribution, sender)
 		local func = GuildCommCallbacks[prefix][msgType]
 		
 		if func then
+            -- A callback may populate a guild-bank cache while a refresh is pending.
+            guildCacheInvalidated=false
 			func(sender, arg1, arg2, arg3)
 		end
 	end
@@ -285,6 +438,7 @@ function addon:OnInitialize()
 end
 
 function addon:OnEnable()
+    EnableGuildRoster()
 	addon:RegisterEvent("PLAYER_ALIVE", OnPlayerAlive)
 	addon:RegisterEvent("PLAYER_GUILD_UPDATE", OnPlayerGuildUpdate)				-- for gkick, gquit, etc..
 	
@@ -303,6 +457,7 @@ function addon:OnEnable()
 end
 
 function addon:OnDisable()
+    DisableGuildRoster()
 	addon:UnregisterEvent("PLAYER_ALIVE")
 	addon:UnregisterEvent("PLAYER_GUILD_UPDATE")
 	addon:UnregisterEvent("GUILD_ROSTER_UPDATE")
@@ -591,16 +746,32 @@ function addon:GetOption(module, option)
 end
 
 -- *** Guild stuff ***
+function addon:IsGuildRosterReady()
+    return EnsureGuildRoster() and not guildReading and not guildDirty or false
+end
+
+function addon:GetGuildMemberStatus(member)
+    if not self:IsGuildRosterReady() then return nil,nil,false end
+    local present=guildMembersIndexes[member]~=nil
+    local online
+    if present then online=not not onlineMembers[member] end
+    return present,online,true
+end
+
 function addon:GetGuildMemberInfo(member)
+    if not EnsureGuildRoster() then return end
 	-- returns the same info as the genuine GetGuildRosterInfo(), but it can be called by character name instead of by index.
 	local index = guildMembersIndexes[member]
 	if index then
 		-- name, rank, rankIndex, level, class, zone, note, officernote, online, status, englishClass = GetGuildRosterInfo(index)
-		return GetGuildRosterInfo(index)
+        local name,rank,rankIndex,level,class,zone,note,officer,online,status,file=GetGuildRosterInfo(index)
+        if name~=member then MarkGuildRosterDirty();return end
+        return name,rank,rankIndex,level,class,zone,note,officer,online,status,file
 	end
 end
 
 function addon:GetGuildMemberAlts(member)
+    if not EnsureGuildRoster() then return end
 	local index = onlineMembersAlts[member]
 	if index then
 		return onlineMembersAlts[member]
@@ -608,6 +779,7 @@ function addon:GetGuildMemberAlts(member)
 end
 
 function addon:GetOnlineGuildMembers()
+    EnsureGuildRoster()
 	return onlineMembers
 end
 
@@ -615,10 +787,12 @@ function addon:IsGuildMemberOnline(member)
 	if member == UnitName("player") then		-- if self, always return true, may happen if login broadcast hasn't come back yet
 		return true
 	end
+    if not EnsureGuildRoster() then return end
 	return onlineMembers[member]
 end
 
 function addon:GetNameOfMain(player)
+    if not EnsureGuildRoster() then return end
 	-- returns the name of the guild mate to whom an alt belongs
 	
 	-- ex, player x has alts a, b, c	

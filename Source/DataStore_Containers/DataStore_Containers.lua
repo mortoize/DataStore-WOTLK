@@ -20,6 +20,8 @@ local THIS_ACCOUNT = "Default"
 local commPrefix = "DS_Cont"		-- let's keep it a bit shorter than the addon name, this goes on a comm channel, a byte is a byte ffs :p
 local BI = LibStub("LibBabble-Inventory-3.0"):GetLookupTable()
 
+local guildMembersVisible = {}
+local guildViewDirty = true
 local guildMembers = {} 	-- hash table containing guild member info (tab timestamps)
 
 -- Message types
@@ -174,6 +176,7 @@ local function SaveBankTimestamps(sender, timestamps)
 		tab.serverHour = tonumber(serverHour)
 		tab.serverMinute = tonumber(serverMinute)
 	end
+    guildViewDirty=true
 	addon:SendMessage("DATASTORE_GUILD_BANKTABS_UPDATED", sender)
 end
 
@@ -629,11 +632,29 @@ local function _ImportGuildBankTab(guild, tabID, data)
 	guild.Tabs[tabID] = data
 end
 
+local function RefreshGuildBankSuppliers()
+    if not DataStore:IsGuildRosterReady() then wipe(guildMembersVisible);guildViewDirty=true;return false end
+    if not guildViewDirty then return true end
+    wipe(guildMembersVisible)
+    for member,data in pairs(guildMembers) do
+        local present,online,fresh=DataStore:GetGuildMemberStatus(member)
+        if fresh and present and online then guildMembersVisible[member]=data
+        elseif fresh then guildMembers[member]=nil end
+    end
+    guildViewDirty=false
+    return true
+end
+
 local function _GetGuildBankTabSuppliers()
-	return guildMembers
+    RefreshGuildBankSuppliers()
+    return guildMembersVisible
 end
 
 local function _GetGuildMemberBankTabInfo(member, tabName)
+    local present,online,fresh=DataStore:GetGuildMemberStatus(member)
+    if not fresh then guildMembersVisible[member]=nil;return end
+    if not present or not online then guildMembers[member]=nil;guildMembersVisible[member]=nil;return end
+
 	-- for the current guild, return the guild member's data about a given tab
 	if guildMembers[member] then
 		if guildMembers[member][tabName] then
@@ -726,7 +747,19 @@ end
 
 local function OnGuildMemberOffline(self, member)
 	guildMembers[member] = nil
+    guildMembersVisible[member]=nil
 	addon:SendMessage("DATASTORE_GUILD_BANKTABS_UPDATED", member)
+end
+
+local function OnGuildRosterInvalidated(_,reset)
+    if reset then wipe(guildMembers) end
+    wipe(guildMembersVisible);guildViewDirty=true
+    if reset then addon:SendMessage("DATASTORE_GUILD_BANKTABS_UPDATED") end
+end
+
+local function OnGuildRosterReady()
+    RefreshGuildBankSuppliers()
+    addon:SendMessage("DATASTORE_GUILD_BANKTABS_UPDATED")
 end
 
 local GuildCommCallbacks = {
@@ -796,6 +829,8 @@ function addon:OnInitialize()
 	
 	addon:RegisterMessage("DATASTORE_ANNOUNCELOGIN", OnAnnounceLogin)
 	addon:RegisterMessage("DATASTORE_GUILD_MEMBER_OFFLINE", OnGuildMemberOffline)
+    addon:RegisterMessage("DATASTORE_GUILD_ROSTER_INVALIDATED", OnGuildRosterInvalidated)
+    addon:RegisterMessage("DATASTORE_GUILD_ROSTER_READY", OnGuildRosterReady)
 	addon:RegisterComm(commPrefix, DataStore:GetGuildCommHandler())
 end
 
