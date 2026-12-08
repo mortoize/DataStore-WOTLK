@@ -75,3 +75,24 @@ Bundle all public root Markdown referenced by the manual. Repository source/lice
 
 First maintained WotLK fork release. Includes the existing Inventory/Stats unit filtering and batching, and the atomic incremental Achievement provider.
 
+## Additional release context moved from the README
+
+## Local 0.2.0-RC11 — guild performance (unpublished)
+
+Guild notifications mark one fixed-deadline refresh dirty. Member readers and shared comm dispatch refresh before use. Containers immediately hides unvalidated suppliers while retaining valid online peer data privately; complete refresh republishes only current online members. Partial/error states stay pending with bounded retry. Member status distinguishes absent, offline and pending; detailed reads validate the returned name. Full scan callbacks and source events are recorded separately. Intermediate offline transitions without an intervening observation are batched; scoped bank-cache effects and system offline messages are preserved. Native startup/FPS/disconnect acceptance remains separate.
+
+## Local 0.2.0-RC10 — guild performance (unpublished)
+
+Guild notifications mark one fixed-deadline refresh dirty. Member readers and shared comm dispatch refresh before use. Containers immediately hides unvalidated suppliers while retaining valid online peer data privately; complete refresh republishes only current online members. Partial/error states stay pending with bounded retry. Member status distinguishes absent, offline and pending; detailed reads validate the returned name. Full scan callbacks and source events are recorded separately. Intermediate offline transitions without an intervening observation are batched; scoped bank-cache effects and system offline messages are preserved. Native startup/FPS/disconnect acceptance remains separate.
+
+## Local 0.2.0-RC9 — guild performance (unpublished)
+
+Guild notifications mark a bounded refresh dirty. Member readers and shared comm dispatch refresh before use. Containers invalidates guild bank cache on the first dirty transition, including interleaved comm refreshes. Full scan callbacks and source event counts are recorded separately. Native startup/FPS/disconnect acceptance remains separate.
+
+## Local 0.2.0-RC8 — guild performance (unpublished)
+
+Guild notifications mark a bounded refresh dirty. Member readers and shared comm dispatch refresh before use. Containers invalidates guild bank cache on the first dirty transition, including interleaved comm refreshes. Full scan callbacks and source event counts are recorded separately. Native startup/FPS/disconnect acceptance remains separate.
+
+## Local 0.2.0-RC7 guild diagnostics — 2026-12-08 (unpublished)
+
+When MortoizeStabilityMonitor is recording, the first eight heartbeat buckets include completed guild callback counts, native roster-row read counts and missing-name counts. Recording retains numbers only. The existing roster scan and offline transitions remain active. This candidate measures the remaining startup stall; native performance acceptance is pending. Keep all installer folders together and retain existing WTF/SavedVariables. Published download links below refer to the public RC5 release.
