@@ -22,6 +22,7 @@
 - `DataStore_Spells`
 - `DataStore_Stats`
 - `DataStore_Talents`
+- `DataStore-WOTLK_Documentation`
 
 在更新前关闭客户端后备份SavedVariables.  主存储变量: DataStoreDB. 保存模块文件夹和旧设置; 不要覆盖其它文件的 WTF 。
 

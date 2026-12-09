@@ -39,7 +39,7 @@
     },
     "QUEST_HISTORY_SUCCESSFULLY_RETRIEVED_D980B7BB": {
       "enUS": "Quest history successfully retrieved!",
-      "huHU": "Quest történelem sikeresen visszaszerezhető!",
+      "huHU": "Questelőzmény sikeresen lekérve!",
       "deDE": "Quest History erfolgreich abgerufen!",
       "frFR": "L'histoire de la quête a été récupérée avec succès!",
       "esES": "Historia de búsqueda recuperada exitosamente!",
@@ -255,7 +255,7 @@
     },
     "BROADCAST_MY_PROFESSION_LINKS_TO_GUILD_AT_LOGON_33BC220C": {
       "enUS": "Broadcast my profession links to guild at logon",
-      "huHU": "Broadcast my foglalkozás linkeket cild at logon",
+      "huHU": "Szakmalinkjeim megosztása a guilddel belépéskor",
       "deDE": "Broadcast my profession links zur Gilde bei logon",
       "frFR": "Envoyer mes liens de métier à la guilde durant le login",
       "esES": "Transmitir mis vínculos de profesión a la hermandad al iniciar sesión",
@@ -279,7 +279,7 @@
     },
     "BROADCAST_PROFS_ENABLED_D907A1C6": {
       "enUS": "Your alts' known profession links will be sent on the guild channel 5 seconds after logon.",
-      "huHU": "Az altok ismert szakmai kapcsolatait 5 másodperccel a logon után küldjük a céhcsatornára.",
+      "huHU": "Az altok ismert szakmalinkjei belépés után 5 másodperccel a guildcsatornára kerülnek.",
       "deDE": "Die bekannten berufslinks ihrer alts werden 5 sekunden nach der anmeldung auf dem zunftkanal gesendet.",
       "frFR": "Les métiers connus de vos rerolls seront envoyés sur le canal guilde 5 secondes après le login.",
       "esES": "Los vínculos de profesión conocidos de tus alters serán enviados a la hermandad 5 segundos después de iniciar sesión.",
@@ -291,7 +291,7 @@
     },
     "BROADCAST_PROFS_DISABLED_88718109": {
       "enUS": "Nothing will be sent at all. Disabling this option considerably decreases network traffic on the guild channel.",
-      "huHU": "Semmit sem fogunk küldeni. Ennek az opciónak a kikapcsolása jelentősen csökkenti a hálózati forgalmat a cild csatornán.",
+      "huHU": "Nem küld adatot. A beállítás kikapcsolása jelentősen csökkenti a guildcsatorna adatforgalmát.",
       "deDE": "Es wird überhaupt nichts verschickt. Die Deaktivierung dieser Option verringert den Netzwerkverkehr auf dem Gildenkanal erheblich.",
       "frFR": "Rien ne sera envoyé. Désactiver cette option diminue considérablement les données envoyées sur le canal guilde.",
       "esES": "Nada será enviado a todos. Al desactivar esta opción disminuye considerablemente el tráfico de red en el canal de hermandad.",
@@ -303,7 +303,7 @@
     },
     "CLEAR_INVENTORY_TEXT_32F5A192": {
       "enUS": "Automatically clear guild members' equipment",
-      "huHU": "Automatikusan tisztítsa meg a tagok felszerelését",
+      "huHU": "Guildtagok felszerelésadatainak automatikus törlése",
       "deDE": "Ausrüstung von Zunftmitgliedern automatisch löschen",
       "frFR": "Effacer automatiquement l'équipement des membres de la guilde",
       "esES": "Borrar automáticamente el equipamiento de los miembros de la hermandad",
@@ -315,7 +315,7 @@
     },
     "BROADCAST_AIL_TEXT_DF7E6E31": {
       "enUS": "Broadcast my average item level to guild at logon",
-      "huHU": "Az átlagos tételszintemet a guild-re sugározni logon",
+      "huHU": "Átlagos item level megosztása a guilddel belépéskor",
       "deDE": "Übertrage meinen durchschnittlichen Item Level an die Gilde beim Anmelden",
       "frFR": "Envoyer le niveau d'objets moyen à la guilde au login.",
       "esES": "Transmitir mi nivel de artículo promedio para guild en logon",
@@ -339,7 +339,7 @@
     },
     "CLEAR_INVENTORY_TITLE_FC5F368F": {
       "enUS": "Clear guild members' equipment",
-      "huHU": "A céhek felszerelésének törlése",
+      "huHU": "Guildtagok felszerelésadatainak törlése",
       "deDE": "Ausrüstung für Mitglieder der Klaren Gilde",
       "frFR": "Effacer l'équipement des membres de la guilde",
       "esES": "Borrado del equipamiento de los miembros de la hermandad",
@@ -351,7 +351,7 @@
     },
     "CLEAR_INVENTORY_ENABLED_0E24E991": {
       "enUS": "To save memory, local guild members' inventories are cleared every time you login.",
-      "huHU": "Hogy ne felejtsük el, a helyi céhek leltárát minden alkalommal tisztázzák, amikor bejelentkezünk.",
+      "huHU": "Memóriatakarékosságból a helyi guildtagok felszerelésadatai minden belépéskor törlődnek.",
       "deDE": "Um Speicher zu speichern, werden die Inventare der lokalen Gildenmitglieder jedes Mal gelöscht, wenn Sie sich anmelden.",
       "frFR": "Pour économiser la mémoire, les inventaires locaux des membres de la guilde sont effacés à chaque login.",
       "esES": "Para ahorrar memoria, los inventarios de los miembros de la hermandad se borran cada vez que inicies sesión.",
@@ -363,7 +363,7 @@
     },
     "CLEAR_INVENTORY_DISABLED_9E113560": {
       "enUS": "Your guild mates' equipment remains in the database, and is visible even if they are offline.",
-      "huHU": "A céhtársaid felszerelése az adatbázisban marad, és akkor is látható, ha offline.",
+      "huHU": "A guildtagok felszerelése az adatbázisban marad, és offline is látható.",
       "deDE": "Die Ausrüstung Ihrer Gildenkollegen bleibt in der Datenbank und ist auch dann sichtbar, wenn sie offline sind.",
       "frFR": "L'équipement des membres de la guilde reste dans la base de données, et est visible même s'ils sont hors-ligne.",
       "esES": "El equipo de tus compañeros de hermandad permanece en la base de datos, y es visible incluso si están desconectados.",
@@ -387,7 +387,7 @@
     },
     "BROADCAST_AIL_ENABLED_D15C0AE0": {
       "enUS": "Your alts' average item level will be sent on the guild channel at logon.",
-      "huHU": "Az altok átlagos tételszintjét a guild csatornán küldjük el a logon-ra.",
+      "huHU": "Az altok átlagos item level értéke belépéskor a guildcsatornára kerül.",
       "deDE": "Die durchschnittliche Item-Ebene Ihrer Alts wird beim Anmelden auf dem Gildenkanal gesendet.",
       "frFR": "Le niveau d'objets moyen de vos rerolls sera envoyé sur le canal guilde au login.",
       "esES": "El nivel medio de los elementos de sus alts será enviado en el canal del gremio en logon.",
@@ -687,7 +687,7 @@
     },
     "TRACK_TURNINS_ENABLED_A8932FA7": {
       "enUS": "Turned-in quests are saved into the history, to make sure it remains constantly valid.",
-      "huHU": "A küldetésekben tárolt adatok a történelembe kerülnek, hogy folyamatosan érvényesek maradjanak.",
+      "huHU": "A leadott questek az előzményekbe kerülnek, így a lista naprakész marad.",
       "deDE": "Eingedrehte Quests werden in der Geschichte gespeichert, um sicherzustellen, dass sie ständig gültig bleibt.",
       "frFR": "Les validations de quêtes sont sauvées dans l'historique, afin d'assurer qu'il soit toujours valide.",
       "esES": "Las búsquedas convertidas se guardan en la historia, para asegurarse de que permanezca constantemente válida.",
@@ -699,7 +699,7 @@
     },
     "TRACK_TURNINS_DISABLED_897A1944": {
       "enUS": "The quest history will remain in its current state, either empty or outdated.",
-      "huHU": "A keresési történelem a jelenlegi állapotában marad, vagy üres, vagy elavult.",
+      "huHU": "A questelőzmény a jelenlegi, üres vagy elavult állapotában marad.",
       "deDE": "Die Quest-Historie wird in ihrem aktuellen Zustand bleiben, entweder leer oder veraltet.",
       "frFR": "L'historique de quêtes restera dans son état actuel, soit vide ou obsolète.",
       "esES": "La historia de la búsqueda permanecerá en su estado actual, ya sea vacío o anticuado.",
@@ -711,7 +711,7 @@
     },
     "AUTO_UPDATE_TITLE_FD166087": {
       "enUS": "Auto-Update Quest History",
-      "huHU": "Automatikus frissítésQest History",
+      "huHU": "Questelőzmény automatikus frissítése",
       "deDE": "Auto-Update Quest History",
       "frFR": "Mise à jour automatique de l'historique de quêtes",
       "esES": "Historia de búsquedas actualizadas",
@@ -723,7 +723,7 @@
     },
     "AUTO_UPDATE_ENABLED_7BCE726E": {
       "enUS": "A character's quest history will be refreshed every time you login with that character.",
-      "huHU": "Egy karakter küldetésének története felfrissül minden alkalommal, amikor bejelentkezel ezzel a karakterrel.",
+      "huHU": "A karakter questelőzménye minden belépéskor frissül.",
       "deDE": "Die Quest-Historie eines Charakters wird jedes Mal aktualisiert, wenn Sie sich bei diesem Charakter anmelden.",
       "frFR": "L'historique de quêtes d'un personnage sera rafraîchi à chaque connexion de ce personnage.",
       "esES": "La historia de la búsqueda de un personaje se refrescará cada vez que inicies sesión con ese personaje.",
@@ -735,7 +735,7 @@
     },
     "AUTO_UPDATE_DISABLED_E22D9736": {
       "enUS": "The quest history will remain in its current state, either empty or outdated.",
-      "huHU": "A keresési történelem a jelenlegi állapotában marad, vagy üres, vagy elavult.",
+      "huHU": "A questelőzmény a jelenlegi, üres vagy elavult állapotában marad.",
       "deDE": "Die Quest-Historie wird in ihrem aktuellen Zustand bleiben, entweder leer oder veraltet.",
       "frFR": "L'historique de quêtes restera dans son état actuel, soit vide ou obsolète.",
       "esES": "La historia de la búsqueda permanecerá en su estado actual, ya sea vacío o anticuado.",
@@ -867,5 +867,22 @@
     "Use a supported language code outside combat and finish any active operation before changing language.": "LANGUAGE_BUSY",
     "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY"
   },
-  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency."
+  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
+  "reviewed_hungarian": [
+    "AUTO_UPDATE_DISABLED_E22D9736",
+    "AUTO_UPDATE_ENABLED_7BCE726E",
+    "AUTO_UPDATE_TITLE_FD166087",
+    "BROADCAST_AIL_ENABLED_D15C0AE0",
+    "BROADCAST_AIL_TEXT_DF7E6E31",
+    "BROADCAST_MY_PROFESSION_LINKS_TO_GUILD_AT_LOGON_33BC220C",
+    "BROADCAST_PROFS_DISABLED_88718109",
+    "BROADCAST_PROFS_ENABLED_D907A1C6",
+    "CLEAR_INVENTORY_DISABLED_9E113560",
+    "CLEAR_INVENTORY_ENABLED_0E24E991",
+    "CLEAR_INVENTORY_TEXT_32F5A192",
+    "CLEAR_INVENTORY_TITLE_FC5F368F",
+    "QUEST_HISTORY_SUCCESSFULLY_RETRIEVED_D980B7BB",
+    "TRACK_TURNINS_DISABLED_897A1944",
+    "TRACK_TURNINS_ENABLED_A8932FA7"
+  ]
 }

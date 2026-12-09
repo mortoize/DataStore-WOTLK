@@ -22,6 +22,7 @@ Carpetas de los addons:
 - `DataStore_Spells`
 - `DataStore_Stats`
 - `DataStore_Talents`
+- `DataStore-WOTLK_Documentation`
 
 Retrocede GuardarVariables con el cliente cerrado antes de una actualización. Principales variables almacenadas: DataStoreDB. Preserve carpetas de módulos y configuraciones antiguas; no sobreescribir WTF con los archivos de otra persona.
 

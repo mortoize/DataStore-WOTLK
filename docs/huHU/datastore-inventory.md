@@ -1,6 +1,6 @@
 # DataStore _ Leltár
 
-Készült tárgyak és berendezések pillanatképek.
+Készült itemek és berendezések pillanatképek.
 
 Engedélyezze, hogy ez a szolgáltató, és bejelentkezés minden karakter frissíteni a megfigyelések. Nyiss ki a megfelelő játékablakot, ha szükséges (bank, postaláda, aukciós ház vagy foglalkozás). Más karakterek és zárt ablakok csak tárolt adatokat szolgáltathatnak. A fogyasztói kódnak ellenőriznie kell a szolgáltató elérhetőségét és az időbélyegzőket.
 

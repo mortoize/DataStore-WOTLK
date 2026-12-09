@@ -1,8 +1,8 @@
 ## Interface: 30300
-## Title: DataStore
+## Title: |cffd7b56dDataStore|r
 ## Notes: Main DataStore Module
 ## Author: Thaoky (EU-Marécages de Zangar)
-## Version: 0.2.0-RC11
+## Version: 0.2.1
 ## X-Upstream-Version: 3.3.001
 ## OptionalDeps: Ace3, LibAboutPanel 
 ## SavedVariables: DataStoreDB, MortoizeLocale_DataStore_WOTLK

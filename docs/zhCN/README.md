@@ -1,6 +1,6 @@
 # DataStore-WOTLK — 简体中文
 
-> 版本 `0.2.0-RC5` 文档（RC 预发布版本）。
+> 版本 `0.2.1` 文档（稳定版本）。
 
 - [安装和更新](installation.md)
 - [供应商捆绑和消费者](overview.md)

@@ -22,6 +22,7 @@ Addon folders:
 - `DataStore_Spells`
 - `DataStore_Stats`
 - `DataStore_Talents`
+- `DataStore-WOTLK_Documentation`
 
 Back up SavedVariables with the client closed before an update. Primary stored variables: DataStoreDB. Preserve module folders and old settings; do not overwrite WTF with someone else's files.
 

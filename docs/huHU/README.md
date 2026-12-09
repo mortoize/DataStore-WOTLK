@@ -1,6 +1,6 @@
 # DataStore-WOTLK — Magyar
 
-> A `0.2.0-RC5` verzió dokumentációja (RC előkiadás).
+> A `0.2.1` verzió dokumentációja (stabil kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Provider-csomag és fogyasztók](overview.md)
@@ -14,7 +14,7 @@
 - [DataStore _ Leltár](datastore-inventory.md)
 - [DataStore _ Mails](datastore-mails.md)
 - [DataStore _ Pets](datastore-pets.md)
-- [DataStore _ küldetések](datastore-quests.md)
+- [DataStore_Quests](datastore-quests.md)
 - [DataStore _ Reputations](datastore-reputations.md)
 - [DataStore _ Skills](datastore-skills.md)
 - [DataStore _ Spells](datastore-spells.md)

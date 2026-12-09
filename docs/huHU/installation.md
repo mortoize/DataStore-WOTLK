@@ -22,6 +22,7 @@ Addonmappák:
 - `DataStore_Spells`
 - `DataStore_Stats`
 - `DataStore_Talents`
+- `DataStore-WOTLK_Documentation`
 
 Frissítés előtt bezárt kliens mellett mentsd a SavedVariables-fájlokat. A fő mentett változók: DataStoreDB. A modulmappák és beállítások megőrzendők; más játékos WTF-fájljaival ne írd felül őket.
 

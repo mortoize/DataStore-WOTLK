@@ -22,6 +22,7 @@ Addonordner:
 - `DataStore_Spells`
 - `DataStore_Stats`
 - `DataStore_Talents`
+- `DataStore-WOTLK_Documentation`
 
 Sichern Sie SavedVariables mit dem Client, der vor einem Update geschlossen wurde. Primär gespeicherte Variablen: DataStoreDB. Modulordner und alte Einstellungen aufbewahren; WTF nicht mit Dateien anderer überschreiben.
 

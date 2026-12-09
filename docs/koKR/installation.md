@@ -22,6 +22,7 @@ WoW를 완전히 종료하세요. 아래의 모든 폴더를 `Interface/AddOns`�
 - `DataStore_Spells`
 - `DataStore_Stats`
 - `DataStore_Talents`
+- `DataStore-WOTLK_Documentation`
 
 SavedVariables를 백업하기 전에 클라이언트가 닫힙니다. 1 차 저장 된 변수: DataStoreDB. 보존 모듈 폴더 및 이전 설정; 다른 사람의 파일로 WTF를 덮지 마십시오.
 

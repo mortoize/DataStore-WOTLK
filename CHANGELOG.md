@@ -1,4 +1,18 @@
+## 0.2.1 - 2026-12-09
+
+Stable release of the latest maintained 0.2.0-RC13 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
+
 # 0.2.0-RC11 — 2026-12-08, local only
+
+## 0.2.0-RC13 (local candidate)
+
+Unified product display colors in configuration, runtime headings and addon labels; preserve original names, locales and profile fonts.
+
+Validation: portable Lua 5.1 and product CI; native-client rendering remains separate.
+
+## 0.2.0-RC12 — 2026-12-09 (local RC)
+
+Hungarian terminology and help corrections; preserve English WoW terms and multilingual aliases. Bound addon-owned button captions without changing the profile font. Existing gameplay/data/protocol contracts remain unchanged. Offline checks and native-client acceptance are separate.
 
 Guild notifications mark one fixed-deadline refresh dirty. Member readers and shared comm dispatch refresh before use. Containers immediately hides unvalidated suppliers while retaining valid online peer data privately; complete refresh republishes only current online members. Partial/error states stay pending with bounded retry. Member status distinguishes absent, offline and pending; detailed reads validate the returned name. Full scan callbacks and source events are recorded separately. Intermediate offline transitions without an intervening observation are batched; scoped bank-cache effects and system offline messages are preserved.
 

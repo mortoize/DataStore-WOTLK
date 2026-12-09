@@ -1,8 +1,8 @@
 ## Interface: 30300
-## Title: DataStore_Characters
+## Title: |cffd7b56dDataStore_Characters|r
 ## Notes: Stores information about characters (race, level, etc..)
 ## Author: Thaoky (EU-Marécages de Zangar)
-## Version: 0.2.0-RC11
+## Version: 0.2.1
 ## X-Upstream-Version: 3.3.001
 ## Dependencies: DataStore
 ## OptionalDeps: Ace3

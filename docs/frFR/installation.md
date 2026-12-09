@@ -22,6 +22,7 @@ Dossiers des addons:
 - `DataStore_Spells`
 - `DataStore_Stats`
 - `DataStore_Talents`
+- `DataStore-WOTLK_Documentation`
 
 Sauvegardez SavedVariables avec le client fermé avant une mise à jour.  Principales variables stockées : DataStoreDB. Préserver les dossiers des modules et les anciens paramètres; ne pas écraser WTF avec les fichiers de quelqu'un d'autre.
 

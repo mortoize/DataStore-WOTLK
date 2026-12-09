@@ -22,6 +22,7 @@
 - `DataStore_Spells`
 - `DataStore_Stats`
 - `DataStore_Talents`
+- `DataStore-WOTLK_Documentation`
 
 在更新前關閉客戶端後備份SavedVariables.  主儲存變數: DataStoreDB. 儲存模組資料夾和舊設定; 不要覆蓋其它檔案的 WTF 。
 

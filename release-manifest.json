@@ -1,8 +1,8 @@
 {
   "addon": "DataStore-WOTLK",
   "repository": "mortoize/DataStore-WOTLK",
-  "version": "0.2.0-RC11",
-  "previous_version": "0.2.0-RC10",
+  "version": "0.2.1",
+  "previous_version": "0.2.0-RC12",
   "roots": [
     "DataStore",
     "DataStore_Achievements",
@@ -483,6 +483,15 @@
   },
   "tests": [
     [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_release_integration_gate.py"
+    ],
+    [
       "Development/localization.py",
       "--check"
     ],
@@ -530,10 +539,36 @@
     ],
     [
       "Development/test_roster_refresh.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_terminology_layout.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_design_identity.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Local bounded guild snapshot refresh, immediate Containers cache invalidation and fresh-reader/comm barriers; guild event bursts coalesced. Observed offline transitions and system offline messages retained; intermediate event processing is batched. Unpublished; native acceptance pending.",
-  "previous_local_candidate": "0.2.0-RC2"
+  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "previous_local_candidate": "0.2.0-RC2",
+  "integration": {
+    "required": true,
+    "suite": "Development/release_integration.py",
+    "lock": "Development/integration-lock.json",
+    "architecture": "Development/integration-architecture.json",
+    "selection": "candidate_contracts",
+    "schema": 2
+  }
 }
