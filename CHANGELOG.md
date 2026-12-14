@@ -1,8 +1,8 @@
+## 0.2.2-RC1 - 2026-12-14
+
+Uses portable Achievement-link string syntax with unchanged Lua 5.1 values and module API. Required Lua 5.1/LuaJIT compiler and inline XML checks guard installer payloads. The user tested and accepted the compatibility fix on both WowClient64 and the original WoW 3.3.5a client on 2026-12-14; this does not assert new raid/server acceptance.
+
 ## 0.2.1 - 2026-12-09
-
-## 0.2.2-RC1
-
-Uses portable Achievement-link string syntax with unchanged Lua 5.1 values and module API. Required Lua 5.1/LuaJIT compiler and inline XML checks now guard installer payloads. Native acceptance on both game clients remains pending.
 
 Stable release of the latest maintained 0.2.0-RC13 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
 
