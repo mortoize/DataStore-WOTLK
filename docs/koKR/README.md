@@ -1,6 +1,6 @@
 # DataStore-WOTLK — 한국어
 
-> 버전 `0.2.1` 문서 (정식 릴리스).
+> 버전 `0.2.2-RC1` 문서 (RC 사전 릴리스).
 
 - [설치 및 업데이트](installation.md)
 - [공급자 번들 및 소비자](overview.md)

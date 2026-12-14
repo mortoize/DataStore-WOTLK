@@ -1,6 +1,6 @@
 # DataStore-WOTLK — Deutsch
 
-> Dokumentation für Version `0.2.1` (stabile Veröffentlichung).
+> Dokumentation für Version `0.2.2-RC1` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Provider-Bundle und Verbraucher](overview.md)

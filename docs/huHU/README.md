@@ -1,6 +1,6 @@
 # DataStore-WOTLK — Magyar
 
-> A `0.2.1` verzió dokumentációja (stabil kiadás).
+> A `0.2.2-RC1` verzió dokumentációja (RC előzetes kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Provider-csomag és fogyasztók](overview.md)
