@@ -2,7 +2,7 @@
 ## Title: |cffd7b56dDataStore_Spells|r
 ## Notes: Stores information about character spells
 ## Author: Thaoky (EU-Marécages de Zangar)
-## Version: 0.2.1
+## Version: 0.2.2-RC1
 ## X-Upstream-Version: 3.3.001
 ## Dependencies: DataStore
 ## OptionalDeps: Ace3

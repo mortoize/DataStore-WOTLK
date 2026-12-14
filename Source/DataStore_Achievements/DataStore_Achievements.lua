@@ -233,7 +233,7 @@ local function _GetAchievementLink(character, achievementID)
 	
 	local _, name = GetAchievementInfo(achievementID)
 	
-	return format("|cffffff00|Hachievement:%s:%s:%s:%s|h\[%s\]|h|r", achievementID, character.guid, completion, criterias, name)
+	return format("|cffffff00|Hachievement:%s:%s:%s:%s|h[%s]|h|r", achievementID, character.guid, completion, criterias, name)
 end
 
 local PublicMethods = {

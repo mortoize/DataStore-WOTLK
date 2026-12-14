@@ -1,8 +1,8 @@
 {
   "addon": "DataStore-WOTLK",
   "repository": "mortoize/DataStore-WOTLK",
-  "version": "0.2.1",
-  "previous_version": "0.2.0-RC12",
+  "version": "0.2.2-RC1",
+  "previous_version": "0.2.1",
   "roots": [
     "DataStore",
     "DataStore_Achievements",
@@ -557,11 +557,29 @@
       "Development",
       "-p",
       "test_design_identity.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lua_compat.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_achievement_compat.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "release_notes": "Uses portable Achievement-link string syntax with unchanged Lua 5.1 values and module API. Required Lua 5.1/LuaJIT compiler and inline XML checks now guard installer payloads. Native acceptance on both game clients remains pending.",
   "previous_local_candidate": "0.2.0-RC2",
   "integration": {
     "required": true,
