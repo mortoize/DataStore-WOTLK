@@ -1,7 +1,7 @@
 {
   "addon": "DataStore-WOTLK",
   "repository": "mortoize/DataStore-WOTLK",
-  "version": "0.2.3-RC1",
+  "version": "0.2.3-RC2",
   "previous_version": "0.2.2-RC1",
   "roots": [
     "DataStore",
@@ -582,7 +582,7 @@
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Bounded immutable-link itemID cache; character inventory counts are recomputed from current public tables, no stale alt snapshots or SV mutation. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
+  "release_notes": "Bounded immutable-link itemID cache; character inventory counts are recomputed from current public tables, no stale alt snapshots or SV mutation. Both Lua5.1 and LuaJIT supported; User accepted normal operation; no quantified FPS/full classical-client acceptance claimed. Installer links and accepted-state documentation refreshed.",
   "previous_local_candidate": "0.2.0-RC2",
   "integration": {
     "required": true,

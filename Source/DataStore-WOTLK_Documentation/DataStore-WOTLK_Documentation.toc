@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cffd7b56dDataStore|r - Documentation
-## Version: 0.2.3-RC1
+## Version: 0.2.3-RC2
 ## Dependencies: DataStore
 ## LoadOnDemand: 1
 GuideData.lua
