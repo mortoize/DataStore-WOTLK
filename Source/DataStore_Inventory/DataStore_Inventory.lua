@@ -207,6 +207,17 @@ local function _GetInventoryItem(character, slotID)
 	return character.Inventory[slotID]
 end
 
+-- Parse immutable item links once; never cache mutable character counts.
+local itemIDs,itemLinks,itemNext={},{},1
+local function inventoryID(item)
+    if type(item)~="string"or #item>1024 then return tonumber(item:match("item:(%d+)"))end
+    local found=itemIDs[item]
+    if found~=nil then return found~=false and found or nil end
+    local id=tonumber(item:match("item:(%d+)"))
+    local old=itemLinks[itemNext];if old then itemIDs[old]=nil end
+    itemLinks[itemNext]=item;itemIDs[item]=id or false;itemNext=itemNext%128+1
+    return id
+end
 local function _GetInventoryItemCount(character, searchedID)
 	local count = 0
 	for _, item in pairs(character.Inventory) do
@@ -214,7 +225,7 @@ local function _GetInventoryItemCount(character, searchedID)
 			if (item == searchedID) then
 				count = count + 1
 			end
-		elseif tonumber(item:match("item:(%d+)")) == searchedID then		-- otherwise it's the item link
+		elseif inventoryID(item) == searchedID then		-- otherwise it's the item link
 			count = count + 1
 		end
 	end

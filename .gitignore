@@ -596,3 +596,7 @@
 !/Development/lua_compat.py
 !/Development/test_lua_compat.py
 !/Development/test_achievement_compat.py
+
+!/Development/test_luajit_runtime.py
+!/Development/luajit_reference/
+!/Development/luajit_reference/DataStore_Inventory.lua

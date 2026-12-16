@@ -114,3 +114,9 @@ Guild notifications mark a bounded refresh dirty. Member readers and shared comm
 ## Local 0.2.0-RC7 guild diagnostics — 2026-12-08 (unpublished)
 
 When MortoizeStabilityMonitor is recording, the first eight heartbeat buckets include completed guild callback counts, native roster-row read counts and missing-name counts. Recording retains numbers only. The existing roster scan and offline transitions remain active. This candidate measures the remaining startup stall; native performance acceptance is pending. Keep all installer folders together and retain existing WTF/SavedVariables. Published download links below refer to the public RC5 release.
+
+## 0.2.3-RC1 development candidate
+
+Bounded immutable-link itemID cache; character inventory counts are recomputed from current public tables, no stale alt snapshots or SV mutation.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.

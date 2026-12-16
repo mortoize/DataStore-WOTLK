@@ -21,15 +21,20 @@
     "Development/integration_contracts.py",
     "Development/lazy_localization.py",
     "Development/localization.py",
+    "Development/lua_compat.py",
+    "Development/luajit_reference/DataStore_Inventory.lua",
     "Development/publication.py",
     "Development/publish_release.py",
     "Development/regression.py",
     "Development/release_integration.py",
+    "Development/test_achievement_compat.py",
     "Development/test_design_identity.py",
     "Development/test_display_labels.py",
     "Development/test_guild_diagnostics.py",
     "Development/test_lazy_documentation.py",
     "Development/test_localization.py",
+    "Development/test_lua_compat.py",
+    "Development/test_luajit_runtime.py",
     "Development/test_providers.py",
     "Development/test_publication.py",
     "Development/test_release_integration_gate.py",
@@ -491,9 +496,6 @@
     "licenses/Mortoize-MIT.txt",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/lua_compat.py",
-    "Development/test_achievement_compat.py",
-    "Development/test_lua_compat.py"
+    "requirements-ci.txt"
   ]
 }

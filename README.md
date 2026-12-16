@@ -1,5 +1,7 @@
 <div align="center">
 
+Development candidate **0.2.3-RC1**: Bounded immutable-link itemID cache; character inventory counts are recomputed from current public tables, no stale alt snapshots or SV mutation. Native client acceptance pending.
+
 # DataStore
 
 [![CI](https://github.com/mortoize/DataStore-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/DataStore-WOTLK/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/mortoize/DataStore-WOTLK?label=release&style=flat)](https://github.com/mortoize/DataStore-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
@@ -41,7 +43,7 @@
 <!-- installer-download:start -->
 **Download the installable RC ZIP:** [DataStore-WOTLK-0.2.2-RC1.zip](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.2-RC1/DataStore-WOTLK-0.2.2-RC1.zip)
 
-Current candidate: **0.2.2-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.2-RC1). Use the installer ZIP; GitHub's automatic source archive is for development.
+Latest published installer: **0.2.2-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.2-RC1). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

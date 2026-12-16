@@ -2,7 +2,7 @@
 ## Title: |cffd7b56dDataStore|r
 ## Notes: Main DataStore Module
 ## Author: Thaoky (EU-Marécages de Zangar)
-## Version: 0.2.2-RC1
+## Version: 0.2.3-RC1
 ## X-Upstream-Version: 3.3.001
 ## OptionalDeps: Ace3, LibAboutPanel 
 ## SavedVariables: DataStoreDB, MortoizeLocale_DataStore_WOTLK
