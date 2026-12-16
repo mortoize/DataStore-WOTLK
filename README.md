@@ -1,6 +1,6 @@
 <div align="center">
 
-Accepted Lua 5.1/LuaJIT optimization **0.2.3-RC2**. Normal operation accepted by the user; broader native/performance claims remain separate.
+Accepted Lua 5.1/LuaJIT optimization **0.2.4-RC1**. Normal operation accepted by the user; broader native/performance claims remain separate.
 
 # DataStore
 
@@ -114,3 +114,5 @@ Repeated intermediate roster notifications are batched. The old per-notification
 
 
 Local cold metadata guard: an incomplete pass stops at the first missing name and retries after the existing bounded delay. Partial indexes do not become ready. Probe revision2026.12.08.3 records actual attempted row reads, including an early-stopped pass; the reported guild size is not substituted for attempted work. This follows the observed RC10 first pass with559missing names and does not restore the rejected RaidHelper RC9.
+
+ElvUI7 feature candidate: see [required versions and upgrade/downgrade instructions](COMPATIBILITY.md). Native acceptance is pending.

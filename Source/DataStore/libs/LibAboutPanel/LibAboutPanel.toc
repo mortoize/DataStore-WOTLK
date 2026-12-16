@@ -1,3 +1,4 @@
+## X-Mortoize-Cohort: 2026.12.16-Mortoize-ElvUI7-RC1
 ## Title: Lib: AboutPanel
 ## X-Curse-Packaged-Version: v1.43
 ## X-Curse-Project-Name: LibAboutPanel
