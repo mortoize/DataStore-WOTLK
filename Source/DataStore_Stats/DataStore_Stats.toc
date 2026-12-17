@@ -3,7 +3,7 @@
 ## Title: |cffd7b56dDataStore_Stats|r
 ## Notes: Stores information about character statistics
 ## Author: Thaoky (EU-Marécages de Zangar)
-## Version: 0.2.4-RC1
+## Version: 0.2.5-RC1
 ## X-Upstream-Version: 3.3.001
 ## Dependencies: DataStore
 ## OptionalDeps: Ace3
