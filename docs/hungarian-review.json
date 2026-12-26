@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "policy": "wotlk-hungarian-localization/2026-12-26",
+  "reviewed_messages": {
+    "MEMORY_USED_FOR_D_4CHARACTER_CHARACTERS_CB5D79E2": {
+      "enUS": "Memory used for %d |4character:characters;:",
+      "huHU": "Memóriahasználat (%d |4karakter:karakter;):",
+      "audit_id": "HU-021",
+      "category": "unrelated_content"
+    },
+    "AUTOMATICALLY_CLEAR_EXPIRED_AUCTIONS_AND_BIDS_31C2C4DC": {
+      "enUS": "Automatically clear expired auctions and bids",
+      "huHU": "Lejárt aukciók és licitek automatikus törlése",
+      "audit_id": "HU-257",
+      "category": "meaning_or_operation"
+    },
+    "CLEAR_ITEMS_TITLE_8AD97FAC": {
+      "enUS": "Clear Auction House items",
+      "huHU": "Auction House-adatok törlése",
+      "audit_id": "HU-258",
+      "category": "meaning_or_operation"
+    },
+    "CLEAR_ITEMS_DISABLED_EF67977D": {
+      "enUS": "Expired items remain in the database until the player next visits the auction house.",
+      "huHU": "A lejárt bejegyzések a következő Auction House-látogatásig megmaradnak.",
+      "audit_id": "HU-259",
+      "category": "meaning_or_operation"
+    },
+    "BROADCAST_PROFS_TITLE_8B18DC19": {
+      "enUS": "Broadcast Profession Links",
+      "huHU": "Szakmalinkek megosztása",
+      "audit_id": "HU-260",
+      "category": "meaning_or_operation"
+    },
+    "BROADCAST_AIL_TITLE_58688088": {
+      "enUS": "Broadcast average item level",
+      "huHU": "Átlagos item level megosztása",
+      "audit_id": "HU-261",
+      "category": "meaning_or_operation"
+    },
+    "SCAN_MAIL_BODY_MARKS_IT_AS_READ_6AA2BAAE": {
+      "enUS": "Scan mail body (marks it as read)",
+      "huHU": "Levéltörzs beolvasása (olvasottnak jelöli)",
+      "audit_id": "HU-262",
+      "category": "meaning_or_operation"
+    },
+    "CHECK_MAIL_EXPIRIES_ON_ALL_KNOWN_ACCOUNTS_DCF55581": {
+      "enUS": "Check mail expiries on all known accounts",
+      "huHU": "Lejáró levelek ellenőrzése minden ismert accounton",
+      "audit_id": "HU-263",
+      "category": "meaning_or_operation"
+    },
+    "CHECK_MAIL_EXPIRIES_ON_ALL_KNOWN_REALMS_7E1D8BCC": {
+      "enUS": "Check mail expiries on all known realms",
+      "huHU": "Lejáró levelek ellenőrzése minden ismert realmen",
+      "audit_id": "HU-264",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRY_CHECK_TITLE_1054F9A0": {
+      "enUS": "Check Mail Expiries",
+      "huHU": "Levelek lejáratának ellenőrzése",
+      "audit_id": "HU-265",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRY_CHECK_ENABLED_A1E73234": {
+      "enUS": "Mail expiries will be checked 5 seconds after logon. Client add-ons will get a notification if at least one expired mail is found.",
+      "huHU": "Belépés után 5 másodperccel ellenőrzi a levelek lejáratát. Legalább egy lejárt levél esetén értesíti a kliens addonokat.",
+      "audit_id": "HU-266",
+      "category": "meaning_or_operation"
+    },
+    "SCAN_MAIL_BODY_TITLE_BE317AFF": {
+      "enUS": "Scan Mail Body",
+      "huHU": "Levéltörzs beolvasása",
+      "audit_id": "HU-267",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRY_ALL_ACCOUNTS_TITLE_AA3E115F": {
+      "enUS": "Check All Accounts",
+      "huHU": "Minden account ellenőrzése",
+      "audit_id": "HU-268",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRY_ALL_ACCOUNTS_ENABLED_20C9F9FA": {
+      "enUS": "The expiry check routine will look for expired mails on all known accounts.",
+      "huHU": "A lejárat-ellenőrzés minden ismert accounton keres lejárt leveleket.",
+      "audit_id": "HU-269",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRY_ALL_ACCOUNTS_DISABLED_AD007CD9": {
+      "enUS": "Only the current account will be taken into consideration; imported accounts will be ignored.",
+      "huHU": "Csak az aktuális accountot veszi figyelembe; az importált accountokat kihagyja.",
+      "audit_id": "HU-270",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRY_ALL_REALMS_TITLE_4339B652": {
+      "enUS": "Check All Realms",
+      "huHU": "Minden realm ellenőrzése",
+      "audit_id": "HU-271",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRY_ALL_REALMS_ENABLED_1B22EE9B": {
+      "enUS": "The expiry check routine will look for expired mails on all known realms.",
+      "huHU": "A lejárat-ellenőrzés minden ismert realmen keres lejárt leveleket.",
+      "audit_id": "HU-272",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRY_ALL_REALMS_DISABLED_CA654642": {
+      "enUS": "Only the current realm will be taken into consideration; other realms will be ignored.",
+      "huHU": "Csak az aktuális realmet veszi figyelembe; a többit kihagyja.",
+      "audit_id": "HU-273",
+      "category": "meaning_or_operation"
+    },
+    "TRACK_QUEST_TURN_INS_E1358D4E": {
+      "enUS": "Track Quest Turn-ins",
+      "huHU": "Questleadások követése",
+      "audit_id": "HU-274",
+      "category": "meaning_or_operation"
+    },
+    "TRACK_TURNINS_TITLE_050B2B2D": {
+      "enUS": "Track Quest Turn-ins",
+      "huHU": "Questleadások követése",
+      "audit_id": "HU-275",
+      "category": "meaning_or_operation"
+    },
+    "AUTO_UPDATE_HISTORY_9ABC03AA": {
+      "enUS": "Auto-update History",
+      "huHU": "Előzmények automatikus frissítése",
+      "audit_id": "HU-293",
+      "category": "untranslated_operation"
+    }
+  },
+  "excluded_source_literals": {},
+  "native_aliases": []
+}
