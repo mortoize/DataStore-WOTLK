@@ -1,15 +1,15 @@
 # DataStore-WOTLK
 
-> A `0.2.0-RC5` verzió dokumentációja (RC előkiadás).
+> A 0.2.6 stabil verzió dokumentációja.
 
 Maintained original-WotLK DataStore core and 15 persistent character-data providers.
 
-Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.1.0-RC1.
+Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.2.6.
 
 <!-- installer-download:start -->
-**Telepíthető ZIP letöltése:** [DataStore-WOTLK-0.1.0-RC1.zip](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.6-RC1/DataStore-WOTLK-0.2.6-RC1.zip)
+**Telepíthető stabil ZIP** [DataStore-WOTLK-0.2.6.zip](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.6/DataStore-WOTLK-0.2.6.zip)
 
-[Kiadási leírás és SHA256 ellenőrzőösszeg](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.1.0-RC1). Ez RC/beta prerelease; a ZIP tartós kiadási melléklet, bejelentkezés nélkül letölthető. A GitHub `releases/latest` rövidítése nem listáz prerelease-t. Az automatikus **Source code (zip)** fejlesztői forrás, nem a telepítő.
+[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.6)
 <!-- installer-download:end -->
 
 

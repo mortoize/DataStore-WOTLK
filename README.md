@@ -1,4 +1,4 @@
-> Current release candidate: `0.2.6-RC1`. Hungarian localization repaired and checked in Lua 5.1 and LuaJIT. Native rendering and live raid/server acceptance remain separate.
+> Stable release 0.2.6.
 
 <div align="center">
 
@@ -18,7 +18,7 @@ Accepted Lua 5.1/LuaJIT optimization **0.2.4-RC1**. Normal operation accepted by
 
 **Provide observed own-character data to compatible WotLK addons through a modular provider bundle.**
 
-[Download](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.6-RC1/DataStore-WOTLK-0.2.6-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/DataStore-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.6/DataStore-WOTLK-0.2.6.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/DataStore-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -43,9 +43,9 @@ Accepted Lua 5.1/LuaJIT optimization **0.2.4-RC1**. Normal operation accepted by
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [DataStore-WOTLK-0.2.3-RC2.zip](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.6-RC1/DataStore-WOTLK-0.2.6-RC1.zip)
+**Stable installer** [DataStore-WOTLK-0.2.6.zip](https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.6/DataStore-WOTLK-0.2.6.zip)
 
-Latest published installer: **0.2.3-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.3-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
+[Release notes and SHA256 checksums](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.6)
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
